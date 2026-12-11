@@ -1,0 +1,45 @@
+{
+    "title": "Korea Public Company & Market Intel Input",
+    "description": "Enter Korean stock codes (6-digit KRX codes like 005930), Yahoo tickers (005930.KS), or English/Korean company names (e.g., Samsung Electronics, SK Hynix, NAVER).",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "queries": {
+            "title": "Korean Stock Tickers or Company Names",
+            "type": "array",
+            "description": "List of KRX 6-digit codes (e.g., '005930', '000660'), Yahoo symbols ('005930.KS', '247540.KQ'), or English/Korean company names ('Samsung Electronics', 'SK Hynix', 'NAVER', 'Hyundai Motor').",
+            "editor": "stringList",
+            "default": [
+                "005930",
+                "000660",
+                "035420"
+            ],
+            "prefill": [
+                "005930",
+                "000660",
+                "035420"
+            ]
+        },
+        "includeHistory": {
+            "title": "Include Recent OHLCV Bars & Return Metrics",
+            "type": "boolean",
+            "description": "Include 1W / 1M / 3M / YTD returns, 52-week range, and the last 10 trading days of OHLCV price bars.",
+            "default": true
+        },
+        "includeUsdConversion": {
+            "title": "Include Live USD Conversion (USD/KRW)",
+            "type": "boolean",
+            "description": "Fetch live USD/KRW exchange rate and convert share price and market cap into USD.",
+            "default": true
+        },
+        "includeMarketOverview": {
+            "title": "Include Korea Market Overview (KOSPI, KOSDAQ, USD/KRW)",
+            "type": "boolean",
+            "description": "Also emit a live Korea macro market snapshot record (KOSPI index, KOSDAQ index, USD/KRW FX rate) in the dataset.",
+            "default": false
+        }
+    },
+    "required": [
+        "queries"
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Korea Public Company & Market Intel Output",
+    "properties": {
+        "companies": {
+            "type": "string",
+            "title": "Company Intelligence Dataset",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        }
+    }
+}

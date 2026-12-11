@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "korea-public-company-market-intel",
+    "title": "Korea Public Company & Market Intel (EN JSON)",
+    "description": "Real-time structured English JSON intelligence for Korean public companies (KOSPI & KOSDAQ) — live KRW/USD prices, valuation (Market Cap, PER, PBR, Dividend Yield), foreign ownership %, performance metrics, and AI-ready briefings for MCP & autonomous agents.",
+    "version": "1.0",
+    "meta": {
+        "templateId": "js-start"
+    },
+    "input": "./input_schema.json",
+    "output": "./output_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}

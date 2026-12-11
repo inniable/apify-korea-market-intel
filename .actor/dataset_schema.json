@@ -1,0 +1,42 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Korea Public Company Intel (EN JSON)",
+            "transformation": {
+                "fields": [
+                    "krxCode",
+                    "exchange",
+                    "companyNameEn",
+                    "sectorEn",
+                    "pricing.priceKrw",
+                    "pricing.changePct",
+                    "pricing.priceUsd",
+                    "valuation.marketCapBillionUsd",
+                    "valuation.per",
+                    "valuation.pbr",
+                    "valuation.foreignOwnershipPct",
+                    "aiSummaryEn"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "krxCode": { "label": "KRX Code", "format": "text" },
+                    "exchange": { "label": "Exchange", "format": "text" },
+                    "companyNameEn": { "label": "Company (EN)", "format": "text" },
+                    "sectorEn": { "label": "Sector", "format": "text" },
+                    "pricing.priceKrw": { "label": "Price (KRW)", "format": "number" },
+                    "pricing.changePct": { "label": "1D %", "format": "number" },
+                    "pricing.priceUsd": { "label": "Price (USD)", "format": "number" },
+                    "valuation.marketCapBillionUsd": { "label": "Mkt Cap ($B)", "format": "number" },
+                    "valuation.per": { "label": "PER", "format": "number" },
+                    "valuation.pbr": { "label": "PBR", "format": "number" },
+                    "valuation.foreignOwnershipPct": { "label": "Foreign %", "format": "number" },
+                    "aiSummaryEn": { "label": "AI Briefing (EN)", "format": "text" }
+                }
+            }
+        }
+    }
+}

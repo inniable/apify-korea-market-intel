@@ -1,0 +1,16 @@
+{
+    "name": "korea-public-company-market-intel",
+    "version": "1.0.0",
+    "type": "module",
+    "description": "Real-time English JSON intelligence for Korean public companies (KOSPI & KOSDAQ): live prices in KRW & USD, valuation (PER/PBR/Market Cap), foreign ownership %, 52W/YTD performance, and AI-ready summaries.",
+    "main": "src/main.js",
+    "scripts": {
+        "start": "node src/main.js"
+    },
+    "dependencies": {
+        "apify": "^3.2.6"
+    },
+    "engines": {
+        "node": ">=20.0.0"
+    }
+}
