@@ -1,8 +1,10 @@
-# Korea Public Company & Market Intel (EN JSON)
+# Korea Public Company & Market Intel (EN JSON) — KRX / KOSPI / KOSDAQ API
 
-Real-time, **English-normalized JSON intelligence** for South Korean public companies listed on **KOSPI & KOSDAQ** — built for **AI Agents, MCP servers, global equity researchers, and quantitative workflows**.
+[![Run on Apify](https://apify.com/actor-badge?actor=solid_solifuge/korea-public-company-market-intel)](https://apify.com/solid_solifuge/korea-public-company-market-intel)
 
-Most Korean stock data is locked behind Korean-language portals, inconsistent KRW units (`조`/`억`), or enterprise terminals. This Actor resolves **6-digit KRX codes**, **Yahoo symbols**, or **English/Korean company names** into clean, deterministic English JSON with live **USD conversion**, **valuation multiples**, **foreign ownership %**, and **AI-ready executive summaries**.
+Real-time, **English-normalized JSON intelligence & Korean Stock Scraper / API** for South Korean public companies listed on **KRX (KOSPI & KOSDAQ)** — built for **AI Agents, MCP servers (Claude Desktop / Cursor), global equity researchers, and quantitative workflows**.
+
+Most Korean stock data is locked behind Korean-language portals, inconsistent KRW units (`조`/`억`), or enterprise terminals. This Actor resolves **6-digit KRX codes**, **Yahoo symbols**, or **English/Korean company names** into clean English JSON with live **USD conversion**, **valuation multiples (PER/PBR/Dividend Yield)**, **foreign ownership %**, and **AI-ready executive summaries**.
 
 ---
 
@@ -10,11 +12,9 @@ Most Korean stock data is locked behind Korean-language portals, inconsistent KR
 
 - **Flexible Input Resolution:** Pass 6-digit KRX codes (`005930`, `000660`), Yahoo tickers (`005930.KS`, `247540.KQ`), or plain English/Korean company names (`Samsung Electronics`, `SK Hynix`, `Hyundai Motor`, `NAVER`, `삼성전자`).
 - **Live KRW & USD Pricing:** Real-time share price, daily change, day high/low, trading volume, and automatic USD conversion via live `USD/KRW` FX rate.
-- **Institutional Valuation & Alpha Signals:** Market Cap (KRW & Billion USD), PER, PBR, EPS, BPS, Dividend Yield %, Analyst Consensus Target Price, and **Foreign Ownership Ratio (%)** — one of the most closely watched institutional signals in the Korean equity market.
-- **Performance & OHLCV History:** 1W / 1M / 3M / YTD returns, 52-week high/low, distance from 52W high, and optional last 10 trading days of OHLCV bars.
-- **Optional Korea Macro Snapshot:** Enable `includeMarketOverview` to also retrieve live **KOSPI (`^KS11`)**, **KOSDAQ (`^KQ11`)**, and **USD/KRW** index levels.
-- **AI Agent & MCP Ready:** Every record includes `aiSummaryEn` — a concise, factual English briefing ready for direct LLM context injection.
-- **Zero API Keys Required & Ultra-Fast:** Lightweight serverless Node.js execution (~1–2 seconds per ticker, no headless browser overhead).
+- **Institutional Valuation & Alpha Signals:** Market Cap (KRW & Billion USD), PER, PBR, Dividend Yield %, and **Foreign Ownership %** (key institutional flow indicator in Korea).
+- **Multi-Period Performance:** 1W, 1M, 3M, and YTD return percentages.
+- **AI-Ready Executive Briefing (`aiSummaryEn`):** Concise English summary optimized for LLM/MCP context windows.
 
 ---
 
@@ -22,23 +22,17 @@ Most Korean stock data is locked behind Korean-language portals, inconsistent KR
 
 ```json
 {
-  "queries": ["005930", "SK Hynix", "NAVER", "247540.KQ"],
-  "includeHistory": true,
-  "includeUsdConversion": true,
-  "includeMarketOverview": true
+  "queries": ["Samsung Electronics", "000660", "NAVER", "Hyundai Motor"],
+  "includePerformance": true
 }
 ```
 
-## Example Output (EN JSON)
+## Example Output (JSON)
 
 ```json
 {
-  "recordType": "company_intel",
-  "query": "005930",
-  "status": "OK",
   "krxCode": "005930",
-  "yahooSymbol": "005930.KS",
-  "exchange": "KOSPI",
+  "market": "KOSPI",
   "companyNameEn": "Samsung Electronics",
   "companyNameKo": "삼성전자",
   "sectorEn": "Semiconductors & Electronics",
@@ -69,6 +63,42 @@ Most Korean stock data is locked behind Korean-language portals, inconsistent KR
 
 ---
 
+## Connect via Apify MCP (Claude Desktop / Cursor)
+
+```json
+{
+  "mcpServers": {
+    "apify": {
+      "url": "https://mcp.apify.com/?actors=solid_solifuge/korea-public-company-market-intel",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
+```
+
+Ask your AI agent: *"Compare Samsung Electronics and SK Hynix on PER, PBR, USD market cap, and foreign ownership %."*
+
+---
+
+## Use Cases
+
+- **Global Equity & Emerging Markets Research:** Track KOSPI/KOSDAQ leaders in clean USD/English JSON without Korean portal parsing.
+- **Supply Chain & Competitor Intelligence:** Monitor Korean semiconductor, EV battery, defense, and shipbuilding suppliers.
+- **Automated Daily Market Briefings:** Schedule daily runs for Telegram/Slack/email Korea market digests.
+
+---
+
 ## Pricing (Pay Per Event)
-- **`company-intel-lookup`**: `$0.02` per company lookup (`$20 / 1,000 companies`).
-- Ideal for on-demand AI agent tool calls, MCP integrations, and scheduled daily market briefings.
+
+| Event | Price | Example Cost |
+| --- | --- | --- |
+| `company-intel-lookup` | **$0.02 / company** | **$20 per 1,000 companies** |
+
+---
+
+## FAQ
+
+- **Does it support both KOSPI and KOSDAQ?** Yes, any 6-digit KRX code or company name across KOSPI and KOSDAQ.
+- **Are KRW figures converted to USD automatically?** Yes, every run fetches the live `USD/KRW` rate and includes both KRW and USD fields.
